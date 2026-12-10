@@ -6,6 +6,8 @@ const HomePage = lazy(() => import('./pages/HomePage'))
 const ProductsPage = lazy(() => import('./pages/ProductsPage'))
 const TechnologiesPage = lazy(() => import('./pages/TechnologiesPage'))
 const RoadmapPage = lazy(() => import('./pages/RoadmapPage'))
+const GeneratorPage = lazy(() => import('./pages/GeneratorPage'))
+const ProjectsPage = lazy(() => import('./pages/ProjectsPage'))
 const FounderPage = lazy(() => import('./pages/FounderPage'))
 const ContactPage = lazy(() => import('./pages/ContactPage'))
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage'))
@@ -24,6 +26,8 @@ function App() {
           <Route path="/urunler" element={<ProductsPage />} />
           <Route path="/teknolojiler" element={<TechnologiesPage />} />
           <Route path="/roadmap" element={<RoadmapPage />} />
+          <Route path="/jenerator-servis" element={<GeneratorPage />} />
+          <Route path="/projeler" element={<ProjectsPage />} />
           <Route path="/kurucu" element={<FounderPage />} />
           <Route path="/iletisim" element={<ContactPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />

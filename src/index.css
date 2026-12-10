@@ -130,3 +130,38 @@ body {
     scroll-behavior: auto;
   }
 }
+
+/* Katmanlar arasındaki veri hattı */
+.stack-wire {
+  position: relative;
+  width: 2px;
+  height: 100%;
+  overflow: hidden;
+  background: #1c2634;
+}
+
+.stack-wire::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 14px;
+  background: #57d5ff;
+  animation: wire 1.6s linear infinite;
+}
+
+@keyframes wire {
+  from {
+    transform: translateY(-14px);
+  }
+  to {
+    transform: translateY(40px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stack-wire::after {
+    animation: none;
+  }
+}

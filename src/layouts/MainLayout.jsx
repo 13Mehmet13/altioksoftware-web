@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
+import WhatsAppButton from '../components/WhatsAppButton'
 
 const brand = 'ALTIOK SOFTWARE'
 const titles = {
@@ -9,6 +10,8 @@ const titles = {
   '/urunler': `AutoCare Servis Yönetim Platformu | ${brand}`,
   '/teknolojiler': `Teknoloji | ${brand}`,
   '/roadmap': `Yol Haritası | ${brand}`,
+  '/jenerator-servis': `Jeneratör Servis Uygulaması | ${brand}`,
+  '/projeler': `Projeler | ${brand}`,
   '/kurucu': `Kurucu | ${brand}`,
   '/iletisim': `İletişim | ${brand}`,
   '/support': `Destek | ${brand}`,
@@ -36,6 +39,7 @@ function MainLayout() {
         <Outlet />
       </main>
       <Footer />
+      <WhatsAppButton />
     </div>
   )
 }

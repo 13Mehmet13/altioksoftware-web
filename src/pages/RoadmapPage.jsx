@@ -4,7 +4,7 @@ import PageHead from '../components/PageHead'
 // Yeni madde eklemek için ilgili diziye bir nesne eklemek yeterli.
 const live = [
   { name: 'AutoCare platformu', text: 'Oto servisler için müşteri, araç, iş emri ve kasa yönetimi.', to: '/urunler', cta: 'Ürünü incele' },
-  { name: 'Kuzucular Premium Servis', text: 'AutoCare altyapısıyla geliştirilen servis işletmesi uygulaması. Mağaza yayını için gizlilik, destek ve hesap silme sayfaları hazır.', to: '/projects/kuzucular-premium-servis', cta: 'Proje sayfası' },
+  { name: 'Jeneratör Servis Uygulaması', text: 'Jeneratör stok ve servis takibi, imzalı servis formları ve PDF çıktısı.', to: '/jenerator-servis', cta: 'Uygulamayı incele' },
   { name: 'Tatvan Evi Derneği platformu', text: 'Dernek için kurumsal site ve kod bilmeden içerik yönetilen admin paneli. Canlıda çalışıyor.', href: 'https://tatvanevi.com', cta: 'tatvanevi.com' },
   { name: 'Altıok Software web sitesi', text: 'Ürün, teknoloji, destek ve yasal sayfaları.', to: '/', cta: 'Ana sayfa' },
 ]

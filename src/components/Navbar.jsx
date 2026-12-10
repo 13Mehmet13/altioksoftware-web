@@ -4,6 +4,7 @@ import Logo from './Logo'
 
 const links = [
   { label: 'AutoCare', to: '/urunler' },
+  { label: 'Projeler', to: '/projeler' },
   { label: 'Teknoloji', to: '/teknolojiler' },
   { label: 'Roadmap', to: '/roadmap' },
   { label: 'Kurucu', to: '/kurucu' },
@@ -15,7 +16,7 @@ function Navbar() {
   const linkClass = ({ isActive }) => `text-sm transition hover:text-fg ${isActive ? 'text-fg' : 'text-mute'}`
 
   return (
-    <header className="sticky top-0 z-50 border-b border-edge bg-ink/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-edge bg-ink/95">
       <div className="container-main flex h-16 items-center justify-between gap-4">
         <Link to="/" className="flex min-w-0 items-center gap-2.5 sm:gap-3" onClick={() => setOpen(false)} aria-label="Altıok Software ana sayfa">
           <Logo className="h-8 w-auto" />

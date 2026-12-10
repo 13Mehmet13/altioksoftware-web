@@ -1,13 +1,6 @@
 import PageHead from '../components/PageHead'
-
-const stack = [
-  { name: 'Flutter', role: 'Mobil arayüz', text: 'iOS ve Android için tek kod tabanı.' },
-  { name: 'FastAPI', role: 'Backend', text: 'Hızlı, tipli ve belgeli REST servisleri.' },
-  { name: 'PostgreSQL', role: 'Veritabanı', text: 'İlişkisel, güvenilir ve yedeklenebilir veri.' },
-  { name: 'Python', role: 'Otomasyon ve AI', text: 'Veri işleme, analiz ve model entegrasyonu.' },
-  { name: 'Docker', role: 'Dağıtım', text: 'Tekrarlanabilir ortam ve kolay kurulum.' },
-  { name: 'Bulut', role: 'Altyapı', text: 'Yedekli ve erişimi kontrol edilen barındırma.' },
-]
+import StackLayers from '../components/StackLayers'
+import CodeWindow from '../components/CodeWindow'
 
 const principles = [
   { title: 'Basit kalır', text: 'Her özellik gerçek bir iş akışından çıkar. Gereksiz ekran yazılmaz.' },
@@ -20,18 +13,22 @@ function TechnologiesPage() {
     <>
       <PageHead
         eyebrow="Teknoloji"
-        title="Mühendislik altyapımız"
-        text="Mobil, backend ve yapay zeka odaklı çözümleri modern ve sade bir yığınla geliştiriyoruz."
+        title="Katmanlı mimari"
+        text="Gerçek projelerimizde kullandığımız teknolojiler, arayüzden altyapıya beş katmanda."
       />
       <section className="py-16 sm:py-24">
-        <div className="container-main grid gap-px overflow-hidden rounded-xl border border-edge bg-edge sm:grid-cols-2 lg:grid-cols-3">
-          {stack.map((s) => (
-            <div key={s.name} className="bg-ink p-6">
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-brand">{s.role}</p>
-              <h2 className="mt-4 font-display text-2xl font-semibold">{s.name}</h2>
-              <p className="mt-2 text-sm leading-6 text-mute">{s.text}</p>
-            </div>
-          ))}
+        <div className="container-main">
+          <StackLayers />
+        </div>
+      </section>
+      <section className="border-t border-edge py-16 sm:py-24">
+        <div className="container-main grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr]">
+          <div>
+            <p className="eyebrow">Bir özellik, üç katman</p>
+            <h2 className="h2 mt-4">“İş emri aç” düğmesinin arkası.</h2>
+            <p className="lead mt-4">Mobil uygulama isteği gönderir, sunucu yetkiyi kontrol edip kaydeder, veritabanı kalıcı olarak saklar.</p>
+          </div>
+          <div className="min-w-0"><CodeWindow /></div>
         </div>
       </section>
       <section className="border-t border-edge bg-surface py-16 sm:py-24">
