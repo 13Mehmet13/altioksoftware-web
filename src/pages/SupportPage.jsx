@@ -53,8 +53,8 @@ function SupportPage() {
     }
   }
 
-  const field = 'w-full rounded-md border border-edge bg-ink px-4 py-3 text-sm text-fg placeholder:text-mute outline-none transition focus:border-brand'
-  const label = 'font-mono text-[10px] uppercase tracking-widest text-mute'
+  const field = 'w-full rounded-md border border-edge bg-ink px-4 py-3 text-sm text-fg placeholder:text-mute outline-none transition-colors focus:border-brand'
+  const label = 'text-sm font-medium text-mute'
 
   const channels = [
     { k: 'E-posta', v: 'mehmetaltiok.ma@gmail.com', href: 'mailto:mehmetaltiok.ma@gmail.com' },
@@ -82,10 +82,10 @@ function SupportPage() {
               key={c.k}
               href={c.href}
               {...(c.external ? { target: '_blank', rel: 'noreferrer' } : {})}
-              className="group bg-surface py-7 transition sm:px-6 sm:first:pl-0"
+              className="group bg-surface py-7 transition-colors sm:px-6 sm:first:pl-0"
             >
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-brand">{c.k}</p>
-              <p className="mt-2 font-display text-[15px] font-semibold [overflow-wrap:anywhere] sm:text-lg text-fg transition group-hover:text-brand">{c.v}</p>
+              <p className="font-mono text-xs text-brand">{c.k}</p>
+              <p className="mt-2 font-display text-[15px] font-semibold [overflow-wrap:anywhere] sm:text-lg text-fg transition-colors group-hover:text-brand">{c.v}</p>
             </a>
           ))}
         </div>
@@ -101,7 +101,7 @@ function SupportPage() {
                 <details key={item.q} className="group py-5">
                   <summary className="flex cursor-pointer list-none items-start justify-between gap-4 font-display text-base font-semibold text-fg [&::-webkit-details-marker]:hidden">
                     {item.q}
-                    <span className="mt-0.5 font-mono text-brand transition group-open:rotate-45" aria-hidden="true">+</span>
+                    <span className="mt-0.5 font-mono text-brand transition-transform group-open:rotate-45" aria-hidden="true">+</span>
                   </summary>
                   <p className="mt-3 max-w-xl text-sm leading-6 text-mute">{item.a}</p>
                 </details>

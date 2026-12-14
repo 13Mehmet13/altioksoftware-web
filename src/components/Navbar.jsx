@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import Logo from './Logo'
 
@@ -6,14 +6,21 @@ const links = [
   { label: 'AutoCare', to: '/urunler' },
   { label: 'Projeler', to: '/projeler' },
   { label: 'Teknoloji', to: '/teknolojiler' },
-  { label: 'Roadmap', to: '/roadmap' },
+  { label: 'Yol haritası', to: '/roadmap' },
   { label: 'Kurucu', to: '/kurucu' },
   { label: 'Destek', to: '/support' },
 ]
 
 function Navbar() {
   const [open, setOpen] = useState(false)
-  const linkClass = ({ isActive }) => `text-sm transition hover:text-fg ${isActive ? 'text-fg' : 'text-mute'}`
+  const linkClass = ({ isActive }) => `inline-flex h-16 items-center border-b-2 text-sm transition-colors hover:text-fg ${isActive ? 'border-brand text-fg' : 'border-transparent text-mute'}`
+
+  useEffect(() => {
+    if (!open) return
+    const close = (e) => e.key === 'Escape' && setOpen(false)
+    window.addEventListener('keydown', close)
+    return () => window.removeEventListener('keydown', close)
+  }, [open])
 
   return (
     <header className="sticky top-0 z-50 border-b border-edge bg-ink/95">
@@ -35,7 +42,7 @@ function Navbar() {
           <Link to="/iletisim" className="btn-primary hidden !py-2 lg:inline-flex">İletişim</Link>
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-edge text-fg lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-edge text-fg lg:hidden"
             onClick={() => setOpen((v) => !v)}
             aria-label="Menüyü aç veya kapat"
             aria-expanded={open}

@@ -133,11 +133,11 @@ function FounderPage() {
                 <>
                   <span className="font-mono text-xs text-brand">0{i + 1}</span>
                   <span className="min-w-0">
-                    <span className="block font-display text-xl font-semibold transition group-hover:text-brand sm:text-2xl">{w.name}</span>
+                    <span className="block font-display text-xl font-semibold transition-colors group-hover:text-brand sm:text-2xl">{w.name}</span>
                     <span className="mt-1 block text-sm leading-6 text-mute">{w.text}</span>
                     <span className="mt-2 block font-mono text-[11px] text-mute">{w.tech}</span>
                   </span>
-                  <ArrowUpRight className="h-5 w-5 text-mute transition group-hover:text-brand" aria-hidden="true" />
+                  <ArrowUpRight className="h-5 w-5 text-mute transition-colors group-hover:text-brand" aria-hidden="true" />
                 </>
               )
               const cls = 'group grid grid-cols-[2rem_1fr_auto] items-start gap-4 py-6'

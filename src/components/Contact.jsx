@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-const field = 'w-full rounded-md border border-edge bg-ink px-4 py-3 text-sm text-fg placeholder:text-mute outline-none transition focus:border-brand'
+const field = 'w-full rounded-md border border-edge bg-ink px-4 py-3 text-base text-fg placeholder:text-mute outline-none transition-colors focus:border-brand'
 
 function Contact() {
   const [submitted, setSubmitted] = useState(false)
@@ -42,30 +42,31 @@ function Contact() {
   return (
     <section id="iletisim" className="py-16 sm:py-24">
       <div className="container-main grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-        <aside>
-          <p className="eyebrow">Talep formu</p>
-          <h2 className="h2 mt-4">Konuyu yazın, size dönelim.</h2>
-          <p className="lead mt-4">AutoCare demosu ya da yazılım projesi. Konuyu seçin, kısaca anlatın.</p>
-          <dl className="mt-8 space-y-3 font-mono text-xs">
-            <div className="flex gap-4"><dt className="w-20 text-mute">E-posta</dt><dd className="text-fg">mehmetaltiok.ma@gmail.com</dd></div>
-            <div className="flex gap-4"><dt className="w-20 text-mute">Telefon</dt><dd><a href="tel:+905445259309" className="text-fg transition hover:text-brand">0544 525 93 09</a></dd></div>
-            <div className="flex gap-4"><dt className="w-20 text-mute">WhatsApp</dt><dd><a href="https://wa.me/905445259309" target="_blank" rel="noreferrer" className="text-fg transition hover:text-brand">Mesaj gönder</a></dd></div>
-            <div className="flex gap-4"><dt className="w-20 text-mute">Instagram</dt><dd className="text-fg">@altioksoftware</dd></div>
+        <aside className="order-2 lg:order-1">
+          <h2 className="h2">Doğrudan ulaşın</h2>
+          <p className="lead mt-4">Form doldurmak istemiyorsanız arayın ya da WhatsApp’tan yazın.</p>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+            <a href={`https://wa.me/905445259309?text=${encodeURIComponent('Merhaba, Altıok Software hakkında bilgi almak istiyorum.')}`} target="_blank" rel="noreferrer" className="btn-primary">WhatsApp’tan yaz</a>
+            <a href="tel:+905445259309" className="btn-secondary">0544 525 93 09</a>
+          </div>
+          <dl className="mt-8 text-sm">
+            <div className="flex items-center gap-4"><dt className="w-24 text-mute">E-posta</dt><dd><a href="mailto:mehmetaltiok.ma@gmail.com" className="inline-flex min-h-11 items-center break-all text-fg transition-colors hover:text-brand">mehmetaltiok.ma@gmail.com</a></dd></div>
+            <div className="flex items-center gap-4"><dt className="w-24 text-mute">Instagram</dt><dd><a href="https://instagram.com/altioksoftware" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center text-fg transition-colors hover:text-brand">@altioksoftware</a></dd></div>
           </dl>
         </aside>
 
-        <div className="panel p-6 sm:p-8">
+        <div className="panel order-1 p-6 sm:p-8 lg:order-2">
           <form className="grid gap-4 sm:grid-cols-2" onSubmit={handleSubmit}>
             <div>
-              <label htmlFor="c-name" className="font-mono text-[10px] uppercase tracking-widest text-mute">Ad Soyad</label>
-              <input id="c-name" required name="Ad Soyad" type="text" className={`${field} mt-2`} />
+              <label htmlFor="c-name" className="text-sm font-medium text-fg">Ad Soyad</label>
+              <input id="c-name" required name="Ad Soyad" type="text" autoComplete="name" className={`${field} mt-2`} />
             </div>
             <div>
-              <label htmlFor="c-phone" className="font-mono text-[10px] uppercase tracking-widest text-mute">Telefon</label>
-              <input id="c-phone" required name="Telefon" type="tel" className={`${field} mt-2`} />
+              <label htmlFor="c-phone" className="text-sm font-medium text-fg">Telefon</label>
+              <input id="c-phone" required name="Telefon" type="tel" autoComplete="tel" inputMode="tel" className={`${field} mt-2`} />
             </div>
             <div>
-              <label htmlFor="c-topic" className="font-mono text-[10px] uppercase tracking-widest text-mute">Konu</label>
+              <label htmlFor="c-topic" className="text-sm font-medium text-fg">Konu</label>
               <select id="c-topic" name="Konu" className={`${field} mt-2`} defaultValue="AutoCare demo">
                 <option>AutoCare demo</option>
                 <option>Yazılım projesi</option>
@@ -73,11 +74,11 @@ function Contact() {
               </select>
             </div>
             <div>
-              <label htmlFor="c-company" className="font-mono text-[10px] uppercase tracking-widest text-mute">Firma</label>
-              <input id="c-company" name="Firma" type="text" placeholder="Firma adı" className={`${field} mt-2`} />
+              <label htmlFor="c-company" className="text-sm font-medium text-fg">Firma (isteğe bağlı)</label>
+              <input id="c-company" name="Firma" type="text" autoComplete="organization" className={`${field} mt-2`} />
             </div>
             <div className="sm:col-span-2">
-              <label htmlFor="c-msg" className="font-mono text-[10px] uppercase tracking-widest text-mute">Mesaj</label>
+              <label htmlFor="c-msg" className="text-sm font-medium text-fg">Mesaj</label>
               <textarea id="c-msg" required name="Mesaj" rows="5" className={`${field} mt-2`} />
             </div>
             <div className="sm:col-span-2">
@@ -85,8 +86,8 @@ function Contact() {
                 {sending ? 'Gönderiliyor...' : 'Gönder'}
               </button>
             </div>
-            {submitted && <p className="rounded-md border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300 sm:col-span-2">Talebiniz alındı. En kısa sürede dönüş yapılacak.</p>}
-            {error && <p className="rounded-md border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-300 sm:col-span-2">{error}</p>}
+            {submitted && <p role="status" className="rounded-md border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300 sm:col-span-2">Talebiniz alındı. En kısa sürede dönüş yapılacak.</p>}
+            {error && <p role="alert" className="rounded-md border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-300 sm:col-span-2">{error}</p>}
           </form>
         </div>
       </div>

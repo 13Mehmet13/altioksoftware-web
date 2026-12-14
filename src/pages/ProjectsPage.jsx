@@ -13,7 +13,7 @@ const icons = {
 function ProjectsPage() {
   const [active, setActive] = useState('Tümü')
   const list = active === 'Tümü' ? projects : projects.filter((p) => p.category === active)
-  const linkClass = 'mt-6 inline-flex items-center gap-1.5 self-start font-mono text-xs text-brand transition hover:text-accentSoft'
+  const linkClass = 'mt-6 inline-flex items-center gap-1.5 self-start font-mono text-xs text-brand transition-colors hover:text-accentSoft'
 
   return (
     <>
@@ -32,7 +32,7 @@ function ProjectsPage() {
                 type="button"
                 onClick={() => setActive(c)}
                 aria-pressed={active === c}
-                className={`rounded-full border px-4 py-2 text-sm transition ${active === c ? 'border-brand bg-brand text-ink' : 'border-edge text-mute hover:text-fg'}`}
+                className={`rounded-full border px-4 py-2 text-sm transition-colors ${active === c ? 'border-brand bg-brand text-ink' : 'border-edge text-mute hover:text-fg'}`}
               >
                 {c} <span className="ml-1 font-mono text-[11px] opacity-70">{c === 'Tümü' ? projects.length : projects.filter((p) => p.category === c).length}</span>
               </button>
@@ -43,10 +43,10 @@ function ProjectsPage() {
             {list.map((p) => {
               const Icon = icons[p.category]
               return (
-                <li key={p.name} className="panel flex flex-col p-6 transition hover:border-brand/50">
+                <li key={p.name} className="panel flex flex-col p-6 transition-colors hover:border-brand/50">
                   <div className="flex items-center justify-between gap-3">
                     <Icon className="h-6 w-6 text-brand" aria-hidden="true" />
-                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-mute">{p.platform}</span>
+                    <span className="font-mono text-xs text-mute">{p.platform}</span>
                   </div>
                   <h2 className="mt-5 font-display text-xl font-semibold">{p.name}</h2>
                   <p className="mt-2 flex-1 text-sm leading-6 text-mute">{p.text}</p>

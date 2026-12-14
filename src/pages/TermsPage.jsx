@@ -34,7 +34,7 @@ function TermsPage() {
     <div className="py-14 sm:py-20">
       <section className="container-main">
         <div className="deep-panel rounded-2xl p-8 sm:p-12">
-          <p className="text-xs uppercase tracking-[0.16em] text-brand">Yasal</p>
+          <p className="text-xs text-brand">Yasal</p>
           <h1 className="mt-3 text-3xl font-semibold text-fg sm:text-5xl">Kullanım Şartları</h1>
           <p className="mt-5 max-w-4xl text-sm leading-7 text-mute sm:text-base">
             Bu şartlar, Kuzucular Premium Servis uygulamasının kullanım esaslarını belirler. Uygulamayı kullanan tüm

@@ -19,7 +19,7 @@ function RoadmapPage() {
   return (
     <>
       <PageHead
-        eyebrow="Roadmap"
+        eyebrow="Yol haritası"
         title="Ürün yol haritası"
         text="Yayındaki ürünlerimizi ve planladığımız yeni çalışmaları buradan takip edebilirsiniz."
       >
@@ -32,7 +32,7 @@ function RoadmapPage() {
       <section className="py-16 sm:py-24">
         <div className="container-main grid gap-10 lg:grid-cols-2">
           <div>
-            <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-emerald-300">
+            <p className="flex items-center gap-2 font-mono text-xs text-emerald-300">
               <i className="h-2 w-2 rounded-full bg-emerald-400" />Yayında
             </p>
             <ul className="mt-6 flex flex-col gap-4">
@@ -43,9 +43,9 @@ function RoadmapPage() {
                     <p className="mt-2 text-sm leading-6 text-mute">{i.text}</p>
                   </div>
                   {i.href ? (
-                    <a href={i.href} target="_blank" rel="noreferrer" className="font-mono text-xs text-brand transition hover:text-accentSoft">{i.cta} →</a>
+                    <a href={i.href} target="_blank" rel="noreferrer" className="font-mono text-xs text-brand transition-colors hover:text-accentSoft">{i.cta} →</a>
                   ) : (
-                    <Link to={i.to} className="font-mono text-xs text-brand transition hover:text-accentSoft">{i.cta} →</Link>
+                    <Link to={i.to} className="font-mono text-xs text-brand transition-colors hover:text-accentSoft">{i.cta} →</Link>
                   )}
                 </li>
               ))}
@@ -53,7 +53,7 @@ function RoadmapPage() {
           </div>
 
           <div>
-            <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-brand">
+            <p className="flex items-center gap-2 font-mono text-xs text-brand">
               <i className="h-2 w-2 rounded-full bg-brand" />Planlanan
             </p>
             <ul className="mt-6 flex flex-col gap-4">

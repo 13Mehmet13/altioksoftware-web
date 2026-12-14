@@ -19,12 +19,14 @@ const defaultImages = {
 export interface ParallaxComponentProps {
   title?: React.ReactNode;
   images?: { back: string; middle: string; front: string };
+  /** Başlığın altında, ilk ekranda görünen metin ve düğmeler. */
+  intro?: React.ReactNode;
   /** Parallax görselinin altında gösterilen içerik. Verilmezse bir ikon gösterilir. */
   children?: React.ReactNode;
   className?: string;
 }
 
-export function ParallaxComponent({ title = 'Parallax', images = defaultImages, children, className }: ParallaxComponentProps) {
+export function ParallaxComponent({ title = 'Parallax', images = defaultImages, intro, children, className }: ParallaxComponentProps) {
   const parallaxRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -75,16 +77,19 @@ export function ParallaxComponent({ title = 'Parallax', images = defaultImages, 
             <img src={images.back} loading="eager" data-parallax-layer="1" alt="" className="parallax__layer-img parallax__layer-img--back" />
             <img src={images.middle} loading="eager" data-parallax-layer="2" alt="" className="parallax__layer-img parallax__layer-img--middle" />
             <div data-parallax-layer="3" className="parallax__layer-title">
-              <h2 className="parallax__title">{title}</h2>
+              <div className="parallax__title">{title}</div>
+              {intro}
             </div>
             <img src={images.front} loading="eager" data-parallax-layer="4" alt="" className="parallax__layer-img parallax__layer-img--front" />
           </div>
           <div className="parallax__fade"></div>
         </div>
       </section>
-      <section className="parallax__content">
-        {children ?? <Asterisk className="osmo-icon-svg" aria-hidden="true" />}
-      </section>
+      {(children || !intro) && (
+        <section className="parallax__content">
+          {children ?? <Asterisk className="osmo-icon-svg" aria-hidden="true" />}
+        </section>
+      )}
     </div>
   );
 }

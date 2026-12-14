@@ -72,7 +72,7 @@ function CodeWindow() {
               type="button"
               onClick={() => setIndex(i)}
               aria-pressed={i === index}
-              className={`whitespace-nowrap border-b-2 px-3 py-3 font-mono text-xs transition ${i === index ? 'border-brand text-fg' : 'border-transparent text-mute hover:text-fg'}`}
+              className={`whitespace-nowrap border-b-2 px-3 py-3 font-mono text-xs transition-colors ${i === index ? 'border-brand text-fg' : 'border-transparent text-mute hover:text-fg'}`}
             >
               {f.name}
             </button>

@@ -3,7 +3,7 @@ function AccountDeletionPage() {
     <div className="py-14 sm:py-20">
       <section className="container-main">
         <div className="deep-panel rounded-2xl p-8 sm:p-12">
-          <p className="text-xs uppercase tracking-[0.16em] text-brand">Google Play Uyumlu</p>
+          <p className="text-xs text-brand">Google Play Uyumlu</p>
           <h1 className="mt-3 text-3xl font-semibold text-fg sm:text-5xl">Hesap ve Veri Silme Talebi</h1>
           <p className="mt-5 max-w-4xl text-sm leading-7 text-mute sm:text-base">
             Bu sayfa, Kuzucular Premium Servis uygulaması için Google Play hesap ve veri silme gerekliliklerine uygun

@@ -13,7 +13,7 @@
   align-items: center;
   justify-content: center;
   height: calc(100svh - 4rem);
-  min-height: 480px;
+  min-height: 600px;
 }
 
 .parallax__visuals {
@@ -71,16 +71,19 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-direction: column;
+  z-index: 15; /* ön katmandaki dağ yazının üstüne binmesin */
   width: 100%;
-  height: 100svh;
+  height: calc(100svh - 4rem);
+  min-height: 600px;
   padding-inline: 16px;
   will-change: transform;
 }
 
 .parallax__title {
-  margin: 0 0 12svh;
+  margin: 0 0 min(4svh, 2rem);
   font-family: 'Chakra Petch', system-ui, sans-serif;
-  font-size: clamp(3.5rem, 17vw, 15rem);
+  font-size: clamp(3rem, min(13vw, 13svh), 8rem);
   font-weight: 700;
   line-height: 1;
   letter-spacing: 0.02em;
